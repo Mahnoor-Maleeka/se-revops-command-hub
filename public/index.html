@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SE &amp; RevOps Command Hub</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>SE &amp; RevOps Command Hub</h1>
+      <p class="subtitle">Salesforce &middot; Jira &middot; Slack &middot; Scoro Operations Console</p>
+    </div>
+    <div class="topbar-actions">
+      <button id="auditBtn" class="btn">Run SLA Audit</button>
+      <button id="resetBtn" class="btn btn-secondary">Reset Demo Data</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpis" id="kpiRow"></section>
+
+    <section class="grid-two">
+      <div class="card">
+        <div class="card-head">
+          <h2>Simulate Salesforce Opportunity Webhook</h2>
+        </div>
+        <form id="sfForm" class="form-grid">
+          <label>
+            Account Name
+            <input type="text" name="account" placeholder="e.g. Horizon Fleet Services" required>
+          </label>
+          <label>
+            Stage
+            <select name="stage">
+              <option value="Technical Evaluation">Technical Evaluation</option>
+              <option value="Proposal / CPQ">Proposal / CPQ</option>
+              <option value="Discovery">Discovery</option>
+            </select>
+          </label>
+          <label>
+            ARR (USD)
+            <input type="number" name="arr" value="120000" min="1000" required>
+          </label>
+          <label>
+            Fleet / Unit Count
+            <input type="number" name="fleetSize" value="120" min="1" required>
+          </label>
+          <label>
+            CPQ Discount (%)
+            <input type="number" name="discountPct" value="18" min="0" max="60" required>
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" name="customIntegration">
+            Requires custom API / ERP integration
+          </label>
+          <button type="submit" class="btn btn-primary full-span">Sync to Jira, Slack &amp; Scoro</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>SE Team Capacity (Scoro)</h2>
+        </div>
+        <div id="capacityList" class="stack"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Jira SE Backlog &amp; SLA Queue</h2>
+        <div class="filters">
+          <select id="statusFilter">
+            <option value="ALL">All Statuses</option>
+            <option value="Intake">Intake</option>
+            <option value="Triaged">Triaged</option>
+            <option value="In Progress">In Progress</option>
+            <option value="UAT">UAT</option>
+            <option value="Done">Done</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Key</th>
+              <th>Account &amp; Summary</th>
+              <th>Type</th>
+              <th>Priority</th>
+              <th>Assignee</th>
+              <th>SLA</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="jiraBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="grid-two">
+      <div class="card">
+        <div class="card-head">
+          <h2>Tool Access &amp; Config Requests</h2>
+        </div>
+        <form id="accessForm" class="inline-form">
+          <input type="text" name="requester" placeholder="Requester name" required>
+          <select name="tool">
+            <option value="Salesforce CPQ">Salesforce CPQ</option>
+            <option value="Jira">Jira</option>
+            <option value="Slack">Slack</option>
+            <option value="Scoro">Scoro</option>
+          </select>
+          <input type="text" name="requestType" placeholder="Role / Permission" value="Permission Set" required>
+          <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+        <div id="accessList" class="stack"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Slack Activity Feed</h2>
+        </div>
+        <div id="slackList" class="feed"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
