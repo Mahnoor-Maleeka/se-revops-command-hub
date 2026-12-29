@@ -1,16 +1,33 @@
 const STATUSES = ['Intake', 'Triaged', 'In Progress', 'UAT', 'Done'];
 let state = null;
 
+const USE_LOCAL_ENGINE =
+  location.hostname.endsWith('github.io') || location.protocol === 'file:';
+
 async function api(path, options = {}) {
-  const res = await fetch(path, {
-    headers: { 'Content-Type': 'application/json' },
-    ...options
-  });
-  const data = await res.json();
-  if (!res.ok) {
-    throw new Error(data.error || 'Request failed');
+  if (USE_LOCAL_ENGINE && window.RevOpsLocalEngine) {
+    return window.RevOpsLocalEngine.handle(path, options);
   }
-  return data;
+  try {
+    const res = await fetch(path, {
+      headers: { 'Content-Type': 'application/json' },
+      ...options
+    });
+    const contentType = res.headers.get('content-type') || '';
+    if (!contentType.includes('application/json') && window.RevOpsLocalEngine) {
+      return window.RevOpsLocalEngine.handle(path, options);
+    }
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data.error || 'Request failed');
+    }
+    return data;
+  } catch (err) {
+    if (window.RevOpsLocalEngine) {
+      return window.RevOpsLocalEngine.handle(path, options);
+    }
+    throw err;
+  }
 }
 
 async function refresh() {
